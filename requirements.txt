@@ -1,0 +1,4 @@
+orange3
+orange3-imageanalytics
+streamlit
+PyQt5
