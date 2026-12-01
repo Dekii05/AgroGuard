@@ -42,16 +42,43 @@ La línea base en prueba (responder siempre la clase más frecuente) es 0,370. L
 4. Revisar los resultados en *Test and Score* y *Confusion Matrix*.
 
 ## Cómo abrir la plataforma AgroGuard
-
-Se necesita Python 3. Los archivos `agroguard_app.py`, `AgroGuard_NeuralNetwork_ajustada.pkcls`, `AgroGuard_referencia.npz` y la carpeta `.streamlit` deben estar en la misma carpeta.
-
-```bash
-cd AgroGuard_Proyecto
-pip install orange3 orange3-imageanalytics streamlit   # solo la primera vez
-streamlit run agroguard_app.py
+ 
+### Qué se necesita
+ 
+- **Python 3.10 o superior** (por ejemplo, con Anaconda) e **internet** para instalar las librerías la primera vez.
+- Estos archivos juntos en la misma carpeta: `agroguard_app.py`, `AgroGuard_NeuralNetwork_ajustada.pkcls`, `AgroGuard_referencia.npz` y la carpeta `.streamlit`. Si se descarga el repositorio con **Code → Download ZIP**, ya vienen todos.
+- Para la pestaña *Evaluar una carpeta*, descomprimir `Maiz 2.zip`.
+### Paso 1. Abrir una terminal en la carpeta del proyecto
+ 
+**Windows** (Símbolo del sistema o Anaconda Prompt). Usar `/d` para que también cambie de disco (por ejemplo, de `G:` a `C:`):
+ 
+```bat
+cd /d C:\Users\TU_USUARIO\Desktop\AgroGuard-main
 ```
-
-La plataforma se abre en el navegador (http://localhost:8501) y tiene tres pestañas:
+ 
+**Mac** (Terminal):
+ 
+```bash
+cd ~/Desktop/AgroGuard-main
+```
+ 
+La terminal debe mostrar la carpeta del proyecto antes de seguir.
+ 
+### Paso 2. Instalar las librerías (solo la primera vez)
+ 
+```bash
+python -m pip install --user -r requirements.txt
+```
+ 
+Esto instala Orange, el complemento Image Analytics, Streamlit y PyQt5. Puede tardar unos minutos. Los avisos en amarillo (por ejemplo, `WARNING: ... is not on PATH`) son normales; lo importante es que al final diga `Successfully installed`.
+ 
+### Paso 3. Abrir la plataforma
+ 
+```bash
+python -m streamlit run agroguard_app.py
+```
+ 
+Se abre sola en el navegador (http://localhost:8501). Para cerrarla, presionar **Ctrl + C** en la terminal, y tiene tres pestañas:
 
 - **Analizar hojas:** se suben fotos y se ve el nivel de riego, la confianza y las probabilidades de cada clase. Las fotos grandes se dividen en recortes de 48 × 48 como los del dataset, y si una foto no se parece a las hojas del entrenamiento aparece un aviso en lugar de un resultado.
 - **Evaluar una carpeta:** con la ruta de `Maiz 2/prueba` calcula la exactitud y la matriz de confusión. Da el mismo resultado que Orange (4609 de 6065 aciertos, 76,0 %).
